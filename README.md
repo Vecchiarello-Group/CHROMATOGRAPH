@@ -3,7 +3,7 @@
 **CHROMA**tography and **PH**-dependent simulation framework
 
 ![Visitors](https://visitor-badge.laobi.icu/badge?page_id=Vecchiarello-Group.CHROMATOGRAPH)
-![Version](https://img.shields.io/badge/Version-0.0.1-blue.svg)
+![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
 ![LocalColabFold](https://img.shields.io/badge/LocalColabFold-1.5.5-orange.svg)
@@ -15,8 +15,6 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-green.svg)
 ![scikit-sundae](https://img.shields.io/badge/scikit--sundae-Solvers-blue.svg)
 ![Numba](https://img.shields.io/badge/Numba-JIT-brightgreen.svg)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-orange.svg)
-![Linux](https://img.shields.io/badge/Platform-Linux-lightgrey.svg)
 ![CUDA](https://img.shields.io/badge/NVIDIA-CUDA-76B900.svg)
 
 ChromaPH is an open-source Python framework for chromatography modeling,
@@ -36,7 +34,6 @@ Before starting the installation, ensure that the following tools are available:
 - Git and wget.
 - Internet connection.
 
-No GitHub access token is required.
 
 ## Quick Installation (Recommended – Linux + NVIDIA GPU)
 
@@ -265,25 +262,6 @@ computationally predicted molecular structures.
 
 Before running the tutorial, ensure that ChromaPH and its dependencies
 are installed and selected.
-
----
-
-## Main Dependencies
-
-| Package | Purpose |
-| --- | --- |
-| Python | Core programming environment |
-| LocalColabFold | Local protein and antibody structure prediction |
-| AlphaFold | Molecular structure prediction |
-| PROPKA | Residue-specific pKa estimation |
-| FreeSASA | Solvent-accessible surface area calculations |
-| mAbLab | Antibody-related computational tools |
-| AntPack | Antibody sequence numbering and analysis |
-| python-Levenshtein | Sequence distance calculations |
-| scikit-learn | Machine learning and data analysis |
-| scikit-sundae | Numerical solvers for differential equations |
-| Numba | Just-in-time compilation and computational acceleration |
-| ipykernel | Jupyter kernel integration |
 
 ---
 
