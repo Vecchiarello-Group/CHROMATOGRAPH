@@ -1,0 +1,10 @@
+# Ignorar archivos de diccionarios y procesados
+*.pth
+*.pyc
+*.pdb
+*.png
+*.json
+propka/results/*
+propka/PDBs/*
+__pycache__/
+propka/trash/*

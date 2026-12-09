@@ -1,0 +1,7 @@
+Residue,Position,Chain,Relative_SASA_Percent,pKa
+ASP,75,A,0.928,3.8
+ASP,76,A,0.955,3.96
+GLU,64,A,0.928,4.36
+LYS,88,A,0.932,10.46
+C-,153,A,N/A,2.64
+N+,3,A,N/A,7.76
