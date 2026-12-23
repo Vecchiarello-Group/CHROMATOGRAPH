@@ -1,12 +1,12 @@
 """
 chroma_config_auto.py
 ---------------------
-Auto-generated via chroma_config_gui.ipynb on 2026-12-21T17:11:51.
+Auto-generated via chroma_config_gui.ipynb on 2026-12-22T20:30:43.
 """
 import os
 import numpy as np
 
-BASE_PKA_DIR = 'pka\\results\\protein_pka_analysis'
+BASE_PKA_DIR = 'pKa_results'
 
 COLUMN_PARAMS = {
     'length': 8.8,
@@ -15,16 +15,16 @@ COLUMN_PARAMS = {
 }
 
 RESIN_PARAMS = {
-    'resin_name': 'CM_Sepharose_FF',
+    'resin_name': 'Custom',
     'resin_type': 'CEX',
     'particle_dia_microns': 90.0,
     'porosity_intra': 0.84,
     'IEX_settings': {
         'sites': [
             {
-                'name': 'Carboxyl',
-                'pka': 5.12,
-                'capacity': 0.1
+                'name': 'Strong',
+                'pka': 0.6,
+                'capacity': 0.122
             }
         ]
     }
@@ -32,7 +32,7 @@ RESIN_PARAMS = {
 
 BUFFER_PARAMS = {
     'Load': {
-        'pH': 5.5,
+        'pH': 6.0,
         'salt_mM': 0.0,
         'buffer_species': [
             {
@@ -42,11 +42,11 @@ BUFFER_PARAMS = {
         ]
     },
     'Elute': {
-        'pH': 5.5,
-        'salt_mM': 200.0,
+        'pH': 7.5,
+        'salt_mM': 500.0,
         'buffer_species': [
             {
-                'name': 'Citrate',
+                'name': 'Phosphate',
                 'conc_mM': 20.0
             }
         ]
@@ -55,20 +55,28 @@ BUFFER_PARAMS = {
 
 PROTEIN_PARAMS = {
     'protein_binding': True,
-    'cf_total': 15.0,
+    'cf_total': 1.0,
     'species': [
         {
             'name': 'mAb A',
-            'fraction': 1.0,
+            'fraction': 0.4,
             'mw_kDa': 150.0,
             'diffusion_coeff': 3e-08,
             'extinction_coeff': 1.42,
-            'pka_csv': 'pka\\results\\protein_pka_analysis\\Blank_protein\\Blank_protein_no_residues.csv'
+            'pka_csv': 'colsim\\pKa_results\\Blank_protein\\Blank_protein_no_residues.csv'
+        },
+        {
+            'name': 'mAb B',
+            'fraction': 0.6,
+            'mw_kDa': 150.0,
+            'diffusion_coeff': 2.6e-08,
+            'extinction_coeff': 1.63,
+            'pka_csv': 'colsim\\pKa_results\\Blank_protein\\Blank_protein_no_residues.csv'
         }
     ]
 }
 
-ISOTHERM_TYPE = 'SMA'
+ISOTHERM_TYPE = 'SMA_PH'
 
 ISOTHERM_LIBRARY = {
     'LANGMUIR_PH': {
@@ -132,23 +140,23 @@ ISOTHERM_LIBRARY = {
     'SMA_PH': {
         'model': 'SMA_pH',
         'params': {
-            'Delta_G0i': [19.08, 19.08],
+            'Delta_G0i': [19.08, 3.05],
             'Delta_G0s': 0.93,
-            'nu0': [47.54, 47.54],
-            'N_carb': [22.94, 22.94],
-            'N_amine': [32.71, 32.71],
-            'N_his': [1.81, 1.81],
-            'N_nterm': [2.31, 2.31],
-            'N_tyr': [4.56, 4.56],
+            'nu0': [47.54, 56.41],
+            'N_carb': [22.94, 17.34],
+            'N_amine': [32.71, 48.98],
+            'N_his': [1.81, 0.94],
+            'N_nterm': [2.31, 3.11],
+            'N_tyr': [4.56, 2.71],
             'k_LDF': 10.0
         }
     },
     'SMA': {
         'model': 'SMA',
         'params': {
-            'K_sma': [12.007],
-            'nu': [7.792],
-            'sigma': [36.0],
+            'K_sma': [12.007, 12.007],
+            'nu': [7.792, 7.792],
+            'sigma': [36.0, 36.0],
             'k_LDF': 10.0
         }
     },
@@ -200,11 +208,11 @@ OPERATING_PARAMS = {
 SKID_PARAMS = {
     'system_dead_volume': 0.0,
     'UV_saturation_limit': 2.5,
-    'protein_plot_units': 'AU'
+    'protein_plot_units': 'mg/ml'
 }
 
 SOLVER_PARAMS = {
-    'nrad': 20,
+    'nrad': 24,
     'nax': 20,
     'discretization': 'WENO5',
     'rtol': 1e-07,
@@ -212,7 +220,7 @@ SOLVER_PARAMS = {
     'protein_atol': 1e-08,
     'log_comp_atol': 1e-07,
     'Davies_eqn': 'Enabled',
-    'enable_profiling': True
+    'enable_profiling': False
 }
 
 # --- Preserved Extra Parameters from chroma_config.py ---

@@ -15,7 +15,7 @@ BASE_PKA_DIR = os.path.join("pka", "results", "protein_pka_analysis")
 # --- 1. Column Geometry ---
 # Defines the physical dimensions and porosity of the column.
 COLUMN_PARAMS = {
-    "length": 8.8,                  # Column length (cm) # Nick: 5; Pabst: 5; Hahn 2.5; HiTrap column: 2.5; Seelinger: 5.0
+    "length": 6.6,                  # Column length (cm) # Nick: 5; Pabst: 5; Hahn 2.5; HiTrap column: 2.5; Seelinger: 5.0
     "diameter": 1.0,               # Column inner diameter (cm) # Nick: 0.5046; Pabst: 0.5; Hahn: 1.0; HiTrap column: 0.7; Seelinger: 0.5
     "porosity_extra": 0.35,         # Void fraction between particles (e_c) Nick: 0.35; Pabst. 0.31; Hahn: 0.30; Seelinger: 0.35
 }

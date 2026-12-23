@@ -6,7 +6,8 @@ ion-exchange chromatography simulation.
 
 Workflow
 --------
-1. Imports simulation configuration dictionaries from `chroma_config.py`:
+1. Imports simulation configuration dictionaries from `chroma_config.py`
+   (or another module selected via `CHROMAPH_CONFIG` or `--config`):
    - `COLUMN_PARAMS`           : Column geometry, discretization (`nax`, `nrad`),
                                  axial dispersion, and film mass transfer.
    - `RESIN_PARAMS`            : Resin name/type (`CEX` or `AEX`), porosities
@@ -19,6 +20,8 @@ Workflow
                                  parameters.
    - `OPERATING_PARAMS`        : Volumetric flow rate, load volume/duration,
                                  wash/elution schedule, and total run time.
+   - `SKID_PARAMS`             : Pre-column dead volume and UV detector display
+                                 settings.
    - `SOLVER_PARAMS`           : SUNDIALS IDA tolerances, step limits, and
                                  output time grid settings.
 2. Instantiates `ChromatographySimulation` with those parameter dictionaries.
@@ -31,13 +34,39 @@ Usage
 -----
 Run directly from the project root directory:
 
-    python run_simulation.py
+    python colsim/run_simulation.py
+    python colsim/run_simulation.py --config chroma_config_auto
 """
 
-from utils.chromatography_model import ChromatographySimulation
-import chroma_config as cfg
+import argparse
+import importlib
+import os
+import sys
 
-# 1. Initialize Simulation using settings from chroma_config.py
+
+def _load_config():
+    parser = argparse.ArgumentParser(description="Run a ChromaPH column simulation.")
+    parser.add_argument(
+        "--config",
+        default=os.environ.get("CHROMAPH_CONFIG", "").strip() or "chroma_config",
+        help="Config module name in colsim/ (default: $CHROMAPH_CONFIG or 'chroma_config').",
+    )
+    args = parser.parse_args()
+    module_name = args.config.removesuffix(".py")
+    cfg_module = importlib.import_module(module_name)
+    # Alias so any submodule importing `chroma_config` sees the same active config
+    if module_name != "chroma_config":
+        sys.modules["chroma_config"] = cfg_module
+    return cfg_module
+
+
+cfg = _load_config()
+print(f"Using configuration: {cfg.__file__}")
+
+# Imported after _load_config() so the sys.modules alias is already in place
+from utils.chromatography_model import ChromatographySimulation
+
+# 1. Initialize Simulation using settings from the active config module
 # This keeps your main script clean and readable.
 sim = ChromatographySimulation(
     col_params=cfg.COLUMN_PARAMS,

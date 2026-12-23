@@ -175,11 +175,6 @@ def plot_simulation_results(solution, sim, run_id="default"):
                  color=blue_shades[k], 
                  linewidth=2, 
                  label=buf_label)
-
-    # Set y-axis limits safely (handles NaNs/Infs/all-zeros and adds 5% headroom)
-    finite_vals = outlet_modifiers[np.isfinite(outlet_modifiers)]
-    y_max = np.max(finite_vals) if finite_vals.size > 0 else 0.0
-    ax2.set_ylim(0, y_max * 1.05 if y_max > 0 else 1.0)
     
     # AXIS 3 (Right + Offset): pH
     ax3 = ax1.twinx()
@@ -216,7 +211,10 @@ def plot_simulation_results(solution, sim, run_id="default"):
     
     # Plot Ionic Strength on ax2 (Multiply by 1000 to match the mM scale of ax2!)
     ax2.plot(volume_points, ionic_strength * 1000, color='tab:purple', linewidth=2.0, linestyle=':', label='Ionic Strength (mM)')
-    
+    # Set y-axis limits
+    y_max = np.max(ionic_strength) if ionic_strength.size > 0 else 0.0
+    ax2.set_ylim(0, y_max * 1000 * 1.05 if y_max > 0 else 1.0)
+
     # --- Unified Legend ---
     lines1, labels1 = ax1.get_legend_handles_labels()
     lines2, labels2 = ax2.get_legend_handles_labels()
